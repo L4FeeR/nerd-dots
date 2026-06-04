@@ -1,0 +1,9 @@
+include=~/.config/mako/colors.ini
+default-timeout=5000
+anchor=top-center
+margin=7,100,1,100
+border-radius=5
+border-size=1
+icons=1
+icon-location=left
+text-alignment=center

@@ -1,0 +1,37 @@
+[config]
+default_type= "dark"
+
+[config.wallpaper]
+set = true
+#command = "swww img --transition-type center {{ image }}"
+command = "awww"
+arguments = ["img","--transition-type", "center"]
+# ...
+[templates.mako]
+input_path='~/.config/matugen/templates/mako-colors.conf'
+output_path='~/.config/mako/colors.ini'
+post_hook= 'makoctl reload'
+[templates.rofi]
+input_path ='~/.config/matugen/templates/rofi-colors.conf'
+output_path='~/.config/rofi/colors.rasi'
+
+[templates.nvim]
+input_path = '~/.config/matugen/templates/nvim-colors.lua'
+output_path = '~/.config/nvim/lua/matugen_colors.lua'
+post_hook = 'pkill -SIGUSR1 nvim'
+[templates.hyprland]
+input_path = '~/.config/matugen/templates/hyprland-colors.conf'
+output_path = '~/.config/hypr/colors.conf'
+
+[templates.kitty]
+input_path = '~/.config/matugen/templates/kitty-colors.conf'
+output_path = '~/.config/kitty/colors.conf'
+[templates.waybar]
+input_path = '~/.config/matugen/templates/colors.css'
+output_path = '~/.config/waybar/colors.css'
+
+[templates.fuzzel]
+input_path = '~/.config/matugen/templates/fuzzel-colors.conf'
+output_path = '~/.config/fuzzel/fuzzel.ini'
+
+post_hook = "pkill waybar;waybar &"

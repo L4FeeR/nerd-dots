@@ -1,0 +1,12 @@
+#!/bin/bash
+
+procs=`hyprctl clients -j | jq -r '.[] | "\(.pid) \(.class)"'`
+
+op=$(echo -e "$procs" | rofi -dmenu -i -config ~/.config/rofi/script-configs/process.rasi)
+
+pid=$(echo "$op" | awk '{print $1}')
+kill -9 $pid
+notify-send -t 1000 -u normal "Process Killer" "<span foreground='#ff0000'>    Killed $op</span>"
+#if [[ $op == "Screenshot: Active" ]]; then
+
+echo $op

@@ -1,0 +1,13 @@
+#!/bin/bash
+
+opt=$(echo -e "Perf\nBalanced\nPowersave" | rofi -dmenu -i)
+
+if [ $opt == "Perf" ];then
+	powerprofilesctl set performance && notify-send "Mode" "Performance"
+elif [ $opt == "Balanced" ];then
+	powerprofilesctl set balanced && notify-send "Mode" "Balanced"
+elif [ $opt == "Powersave" ];then
+	powerprofilesctl set power-saver && notify-send "Mode" "Powersave"
+fi
+
+

@@ -1,0 +1,23 @@
+@import "~/.config/rofi/colors.rasi"
+configuration {
+	modes: "window,drun,run,ssh";
+	font: "Fira Sans 15";
+	show-icons: true;
+	display-drun: "A";
+  timeout {
+      action: "kb-cancel";
+      delay:  0;
+  }
+  filebrowser {
+      directories-first: true;
+      sorting-method:    "name";
+  }
+}
+window {
+	height:	10em;
+	width: 	20em;
+	border-radius:	5px;
+	margin: 0em 3em 0em;
+	color: @primary;
+	background-color: @on-secondary;
+}

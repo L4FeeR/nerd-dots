@@ -1,0 +1,12 @@
+{
+
+    "include": ["modules.jsonc"],
+    "layer": "top",
+    "position": "top",
+    "modules-left": ["custom/arch", "backlight", "clock", "custom/netspeed"],
+    "modules-center": [ "hyprland/workspaces"],
+    "modules-right": ["pulseaudio","network", "bluetooth", "battery"],
+    "sway/window": {
+        "max-length": 50
+    }
+}

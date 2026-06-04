@@ -1,0 +1,15 @@
+#!/bin/bash
+
+path_ss="$HOME/Pictures/Screenshots"
+path_sr="$HOME/Videos/ScreenRecords"
+op=$(echo -e "Screenshot: Active\nScreenshot: Screen\nScreenshot: Area" | rofi -dmenu -i -config ~/.config/rofi/script-configs/screenshot.rasi)
+fname=$(date +%d-%m-%y-%H-%M-%S.png)
+if [[ $op == "Screenshot: Active" ]]; then
+	sleep 0.5;grimblast copysave active -o $path_ss/$fname && notify-send "Screenshot" "Active screen: $fname"
+elif [[ $op == "Screenshot: Screen" ]];then
+	sleep 0.5;grimblast copysave screen -o $path_ss/$fname && notify-send "Screenshot" " Full Screen: $fname"
+elif [[ $op == "Screenshot: Area" ]];then
+	sleep 0.5;grimblast copysave area -o $path_ss/$fname && notify-send "Screenshot" "cropped Area: $fname"
+fi
+
+echo $op

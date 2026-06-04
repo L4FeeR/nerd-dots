@@ -1,0 +1,15 @@
+#!/usr/bin/bash
+
+IFACE=$(ip route | awk '/default/ {print $5}')
+RX1=$(cat /sys/class/net/$IFACE/statistics/rx_bytes)
+TX1=$(cat /sys/class/net/$IFACE/statistics/tx_bytes)
+sleep 1
+RX2=$(cat /sys/class/net/$IFACE/statistics/rx_bytes)
+TX2=$(cat /sys/class/net/$IFACE/statistics/tx_bytes)
+
+RX=$((RX2 - RX1))
+TX=$((TX2 - TX1))
+
+printf "󰇚 %.1f KB/s 󰕒 %.1f KB/s\n" \
+  "$(echo "$RX/1024" | bc -l)" \
+  "$(echo "$TX/1024" | bc -l)"

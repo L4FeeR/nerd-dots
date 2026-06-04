@@ -1,0 +1,14 @@
+#!/bin/bash
+
+op=$(rofi -dmenu \
+    -p "> " \
+    -theme-str 'window { width: 400px; } 
+                mainbox { children: [ inputbar ]; } 
+                listview { enabled: false; } 
+                inputbar { children: [ prompt, entry ]; } 
+                entry { placeholder: ""; }' )
+if [ -z "$op" ]; then
+	exit 0
+fi
+res=$(echo "$op" | bc -l)
+notify-send "Calculator: " " $op \n> $res" --app-name="Calculator"

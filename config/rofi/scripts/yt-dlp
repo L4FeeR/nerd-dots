@@ -1,0 +1,14 @@
+#!/bin/bash
+
+op=$(rofi -dmenu \
+    -p "> " \
+    -theme-str 'window { width: 400px; } 
+                mainbox { children: [ inputbar ]; } 
+                listview { enabled: false; } 
+                inputbar { children: [ prompt, entry ]; } 
+                entry { placeholder: ""; }' )
+if [ -z "$op" ]; then
+	exit 0
+fi
+yt-dlp -P "~/Videos" "$op"
+notify-send "Downloading: $op"  --app-name="Yt-dlp"

@@ -1,0 +1,9 @@
+#!/bin/bash
+
+opt=$(echo -e "NightLight-On\nNightLight-Off" | rofi -dmenu -i)
+
+if [ $opt == "NightLight-On" ];then
+	hyprsunset -t 3500
+elif [ $opt == "NightLight-Off" ];then
+	pkill hyprsunset
+fi

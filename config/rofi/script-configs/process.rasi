@@ -1,0 +1,43 @@
+@import "~/.config/rofi/colors.rasi"
+* {
+	background-color: transparent;
+	text-color: @on-surface;
+}
+window {
+    border: 1px;
+    border-radius: 3px;
+    location: center;
+    width: 40%;
+    padding: 10px;
+    background-color: @surface;
+}
+
+configuration {
+	width: 5px;
+	lines: 3;
+	column: 3;
+
+}
+
+entry{
+	placeholder: "";
+	}
+
+mainbox {
+	padding: 0px;
+	}
+listview{
+	lines: 3;
+	width: 5px;
+	spacing: 3px;
+	fixed-height: true;
+}
+element {
+	orientation: vertical;
+	border-radius: 2px;
+
+}
+element-text{
+	text-color: #121212;
+
+	}

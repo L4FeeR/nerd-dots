@@ -1,0 +1,19 @@
+#!/usr/bin/bash
+fpath="$HOME/Notes/"
+if [ -d "$fpath" ];then
+	fname=$(ls $fpath | rofi -dmenu -i -p "> ")
+fi
+
+
+if [ -z "$fname" ];then
+	exit 0;
+
+elif [ -f "$fpath$fname" ];then
+	notify-send "Notes" "$fname"
+	kitty --class kitty-notepad nvim "$fpath$fname"
+else
+	notify-send "New Note" "$fname"
+	touch $fpath$fname;kitty --class kitty-notepad nvim $fpath$fname  #i made a window rule in hypr/configs/02-windowrules.conf 
+fi
+
+notify-send "closed" "$fname"

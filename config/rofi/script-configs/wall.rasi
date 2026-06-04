@@ -1,0 +1,49 @@
+@import "~/.config/rofi/colors.rasi"
+
+* {
+    font: "Roboto 12";
+    background-color: transparent;
+    text-color: @on-surface;
+}
+
+window {
+    width: 600px;
+    location: center;
+    background-color: @surface;
+    border-radius: 24px;
+}
+
+mainbox {
+    padding: 12px;
+}
+
+listview {
+    columns: 3;
+    lines: 3;
+    spacing: 12px;
+    fixed-height: true;
+}
+
+element {
+    padding: 8px;
+    border-radius: 16px;
+    orientation: vertical;
+}
+
+element-icon {
+    size: 96px;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    text-color: @on-surface-variant;
+}
+
+element selected {
+    background-color: @primary;
+}
+
+element selected element-text {
+    text-color: @on-primary;
+}
+

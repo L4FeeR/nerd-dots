@@ -1,0 +1,67 @@
+@import "colors.css";
+
+* {
+     /*font-family: "FiraCode Nerd Font";*/
+     background: transparent; 
+     padding-top: 1px;
+}
+
+#network, #bluetooth, #battery, #pulseaudio, #clock {
+	background-color: @primary;
+	color: #121212;
+	margin: 5px 5px 4px;
+	padding: 3px 13px 3px;
+	border-radius: 10px;
+}
+#clock {
+
+}
+/*
+#workspaces button {
+    padding: 0px 6px;
+    margin: 3px 3px;
+    border-radius: 8px;
+    color: @on_surface;
+    background-color: @background;
+    transition: all 0.3s ease-in-out;
+    border: 2px solid @primary;
+}
+
+#workspaces button.active {
+    color: @on_primary;
+    background: @primary;
+    border-radius: 12px;
+    transition: all 0.3s ease-in-out;
+    border-color: @primary;
+    min-width: 30px;
+}
+
+#workspaces button:hover {
+    color: @on_surface;
+    background: @primary_container;
+    border-radius: 15px;
+    border-color: @primary;
+    box-shadow: none;
+}*/
+#workspaces {
+	background-color: @primary;
+	color: white;
+	margin: 5px 0px 4px;
+	padding: 0px 0px 0px ;
+	border-radius: 8px;
+	transition: all 0.3s ease-in-out;
+}
+
+#workspaces button {
+	background-color: @primary;
+	border-radius: 8px;
+	margin: 0px 0px 0px;
+
+}
+
+#workspaces button.active {
+	color: #121212;
+	background-color: @on_secondary;
+	transition: all 0.4s ease-in-out;
+}
+
